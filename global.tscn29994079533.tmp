@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bpoiucwnb268j"]
+
+[ext_resource type="Script" uid="uid://dx0o1lhlrdrhk" path="res://scripts/global/global.gd" id="1_qxp0b"]
+[ext_resource type="Script" uid="uid://dndvoo2a7o035" path="res://scripts/global/user_interface.gd" id="2_2wtbm"]
+
+[node name="Global" type="Node" unique_id=449962420]
+script = ExtResource("1_qxp0b")
+
+[node name="UserInterface" type="Control" parent="." unique_id=1863141043]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_2wtbm")
+
+[node name="Debug" type="Control" parent="UserInterface" unique_id=2043121468]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="UserInterface/Debug" unique_id=923741962]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 8
+text = "hello there"
