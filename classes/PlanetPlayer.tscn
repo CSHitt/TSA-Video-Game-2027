@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bxowmcpri4pa4"]
+
+[ext_resource type="Script" uid="uid://rojn038ws30j" path="res://scripts/PlanetPlayer/planet_player.gd" id="1_dri7m"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
+
+[node name="PlanetPlayer" type="CharacterBody3D" unique_id=35429730]
+script = ExtResource("1_dri7m")
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=2028483533]
+shape = SubResource("CapsuleShape3D_g4v7s")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1273592921]
+mesh = SubResource("CapsuleMesh_g4v7s")
+
+[node name="NeckHinge" type="Node3D" parent="." unique_id=347207231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+
+[node name="View" type="Camera3D" parent="NeckHinge" unique_id=1237971327]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0.75, 0.5, 2)
