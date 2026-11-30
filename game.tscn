@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dykw1te3aj1wo"]
+
+[ext_resource type="Script" uid="uid://ctj7ieyl2y0bm" path="res://scripts/game/game.gd" id="1_7jktm"]
+[ext_resource type="PackedScene" uid="uid://cx4snc03w3vwe" path="res://scenes/planet_demo.tscn" id="1_e2o6t"]
+[ext_resource type="Script" uid="uid://dndvoo2a7o035" path="res://scripts/game/user_interface.gd" id="2_feb5d"]
+[ext_resource type="Theme" uid="uid://bxxek453p3jht" path="res://assets/game_theme.tres" id="3_feb5d"]
+[ext_resource type="PackedScene" uid="uid://vhpd6rgnxl8u" path="res://scenes/user_interface/pause_menu.tscn" id="4_fc0e3"]
+
+[node name="Game" type="Node" unique_id=986283192]
+script = ExtResource("1_7jktm")
+
+[node name="GameContainer" type="SubViewportContainer" parent="." unique_id=508394470]
+texture_filter = 1
+texture_repeat = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 2
+
+[node name="GameView" type="SubViewport" parent="GameContainer" unique_id=132949001]
+handle_input_locally = false
+size = Vector2i(640, 360)
+size_2d_override = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="PlanetDemo" parent="GameContainer/GameView" unique_id=1984937199 instance=ExtResource("1_e2o6t")]
+
+[node name="UserInterface" type="Control" parent="." unique_id=1675203761]
+z_index = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_feb5d")
+debug_info_enabled = true
+
+[node name="Debug" type="Control" parent="UserInterface" unique_id=1953523741]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DebugText" type="Label" parent="UserInterface/Debug" unique_id=142559161]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme = ExtResource("3_feb5d")
+text = "DebugText"
+
+[node name="MenuMargin" type="MarginContainer" parent="UserInterface" unique_id=681446765]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="PauseMenu" parent="UserInterface/MenuMargin" unique_id=1047636995 instance=ExtResource("4_fc0e3")]
+layout_mode = 2

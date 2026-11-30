@@ -84,12 +84,14 @@ func _physics_process(delta: float) -> void:
 	basis = Basis(right_direction, up_direction, -forward_direction).orthonormalized()
 	
 	# Calculate player movement
+	current_state = PlayerState.Idle
 	
 	# Determine the velocity's direction projected onto the tangent plane
 	var tangent_velocity := velocity - up_direction * velocity.dot(up_direction)
 	
 	# Get player input
 	var dir := Input.get_vector("game_left", "game_right", "game_down", "game_up")
+	if dir != Vector2(0.0, 0.0): current_state = PlayerState.Walking
 	# Convert to world space by using forward_direction and right_direction
 	var wish_dir := right_direction * dir.x + forward_direction * dir.y
 	# Ensure movement only occurs on tangent plane
@@ -100,8 +102,9 @@ func _physics_process(delta: float) -> void:
 	var up_velocity := up_direction * velocity.dot(up_direction)
 	
 	# Jump
-	if Input.is_action_just_pressed("game_jump"):
+	if is_on_floor() and Input.is_action_just_pressed("game_jump"):
 		up_velocity = up_direction * JUMP_SPEED
+		current_state = PlayerState.Jumping
 	
 	# Set new velocity
 	velocity = (

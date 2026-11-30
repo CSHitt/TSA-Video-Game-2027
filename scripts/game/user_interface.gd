@@ -1,8 +1,28 @@
 class_name UserInterface
 extends Control
 
-var Debug: Control
-var DebugText: Label
+var state: UserInterfaceState = UserInterfaceState.HIDDEN
+
+# Create paused variable in order to expose paused state
+# more easily; avoids comparing UserInterfaceState enums.
+var is_paused: bool = false
+
+enum UserInterfaceState {
+	HIDDEN = 0,
+	MAIN,
+	PAUSED,
+	LOADING,
+	GAME
+}
+
+@onready var Debug: Control = 			$Debug
+@onready var DebugText: Label = 		$Debug/DebugText
+
+@onready var PauseMenu: Control = 		$MenuMargin/PauseMenu
+@onready var PauseMenuGraphics: Control = (
+	find_child("PauseMenuGraphics")
+)
+@onready var GraphicsOptions: Control = find_child("GraphicsOptions")
 
 @export var debug_info_enabled: bool = false
 var debug_info: Array[DebugInfo] = []
@@ -68,11 +88,29 @@ func _update_debug_info() -> void:
 		DebugText.text += debug_info[index].get_data()
 		DebugText.text += '\n'
 
+func show_interface(
+	interface: UserInterfaceState = UserInterfaceState.GAME):
+	state = interface
+	
+	self.visible = (interface != UserInterfaceState.HIDDEN)
+	self.is_paused = (interface == UserInterfaceState.PAUSED)
+	
+	PauseMenu.visible = (interface == UserInterfaceState.PAUSED)
+	
+	# If the game is paused, pause the Game node
+	if is_paused:
+		GlobalData.Game.World.process_mode = Node.PROCESS_MODE_DISABLED
+	else:
+		GlobalData.Game.World.process_mode = Node.PROCESS_MODE_INHERIT
+
+func hide_interface() -> void:
+	show_interface(UserInterfaceState.HIDDEN)
+
 func _ready() -> void:
-	Debug = find_child("Debug")
-	DebugText = Debug.find_child("DebugText")
 	if not debug_info_enabled:
 		Debug.visible = false
+	
+	show_interface(UserInterfaceState.PAUSED)
 
 func _process(delta: float) -> void:
 	if debug_info_enabled:
@@ -81,3 +119,9 @@ func _process(delta: float) -> void:
 			_update_debug_info()
 			delta_sum = 0.0
 		else: delta_sum += delta
+	
+	if Input.is_action_just_pressed("ui_cancel"):
+		if is_paused:
+			show_interface(UserInterfaceState.GAME)
+		else:
+			show_interface(UserInterfaceState.PAUSED)

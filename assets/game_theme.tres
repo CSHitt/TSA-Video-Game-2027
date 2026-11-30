@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://bxxek453p3jht"]
+
+[resource]
+default_font_size = 24
+Button/font_sizes/font_size = 28
+HeaderMedium/font_sizes/font_size = 30

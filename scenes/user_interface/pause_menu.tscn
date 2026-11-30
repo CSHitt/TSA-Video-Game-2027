@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://vhpd6rgnxl8u"]
+
+[ext_resource type="Theme" uid="uid://bxxek453p3jht" path="res://assets/game_theme.tres" id="1_yasr7"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_fc0e3"]
+size = Vector2(128, 128)
+
+[node name="PauseMenu" type="Control" unique_id=1047636995]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="PauseMenuColumns" type="HSplitContainer" parent="." unique_id=1872890516]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+split_offsets = PackedInt32Array(250)
+dragging_enabled = false
+dragger_visibility = 1
+split_offset = 250
+
+[node name="PauseMenuMain" type="VBoxContainer" parent="PauseMenuColumns" unique_id=254263094]
+layout_mode = 2
+
+[node name="GameLogo" type="TextureRect" parent="PauseMenuColumns/PauseMenuMain" unique_id=222963510]
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_fc0e3")
+stretch_mode = 4
+
+[node name="ContinueButton" type="Button" parent="PauseMenuColumns/PauseMenuMain" unique_id=1000027157]
+layout_mode = 2
+theme = ExtResource("1_yasr7")
+text = "Continue"
+
+[node name="GraphicsButton" type="Button" parent="PauseMenuColumns/PauseMenuMain" unique_id=693325110]
+layout_mode = 2
+theme = ExtResource("1_yasr7")
+text = "Graphics"
+
+[node name="BindingsButton" type="Button" parent="PauseMenuColumns/PauseMenuMain" unique_id=1493038950]
+layout_mode = 2
+theme = ExtResource("1_yasr7")
+text = "Bindings"
+
+[node name="QuitButton" type="Button" parent="PauseMenuColumns/PauseMenuMain" unique_id=587599533]
+layout_mode = 2
+theme = ExtResource("1_yasr7")
+text = "Quit"
+
+[node name="PauseMenuPanel" type="Panel" parent="PauseMenuColumns" unique_id=1397831847]
+layout_mode = 2
+
+[node name="PauseMenuGraphics" type="VSplitContainer" parent="PauseMenuColumns/PauseMenuPanel" unique_id=194207096]
+layout_mode = 0
+offset_left = 12.0
+offset_right = 998.0
+offset_bottom = 700.0
+split_offsets = PackedInt32Array(45)
+dragging_enabled = false
+dragger_visibility = 1
+split_offset = 45
+
+[node name="Label" type="Label" parent="PauseMenuColumns/PauseMenuPanel/PauseMenuGraphics" unique_id=1211641322]
+layout_mode = 2
+theme = ExtResource("1_yasr7")
+theme_type_variation = &"HeaderMedium"
+text = "Graphics Options"
+
+[node name="PauseMenuGraphicsOptions" type="HSplitContainer" parent="PauseMenuColumns/PauseMenuPanel/PauseMenuGraphics" unique_id=1357799308]
+layout_mode = 2
+
+[node name="GraphicsOptions" type="VBoxContainer" parent="PauseMenuColumns/PauseMenuPanel/PauseMenuGraphics/PauseMenuGraphicsOptions" unique_id=752416229]
+layout_mode = 2
+
+[node name="DisplayMode" type="HSplitContainer" parent="PauseMenuColumns/PauseMenuPanel/PauseMenuGraphics/PauseMenuGraphicsOptions/GraphicsOptions" unique_id=858419226]
+layout_mode = 2
+split_offsets = PackedInt32Array(500)
+split_offset = 500
+
+[node name="DisplayModeLabel" type="Label" parent="PauseMenuColumns/PauseMenuPanel/PauseMenuGraphics/PauseMenuGraphicsOptions/GraphicsOptions/DisplayMode" unique_id=1781478256]
+layout_mode = 2
+theme = ExtResource("1_yasr7")
+text = "Display Mode"
+
+[node name="DisplayModeButton" type="OptionButton" parent="PauseMenuColumns/PauseMenuPanel/PauseMenuGraphics/PauseMenuGraphicsOptions/GraphicsOptions/DisplayMode" unique_id=1997340798]
+layout_mode = 2
+theme = ExtResource("1_yasr7")
+selected = 0
+item_count = 3
+popup/item_0/text = "Windowed"
+popup/item_0/id = 0
+popup/item_1/text = "Fullscreen"
+popup/item_1/id = 1
+popup/item_2/text = "Fullscreen Windowed"
+popup/item_2/id = 2
+
+[node name="VSync" type="HSplitContainer" parent="PauseMenuColumns/PauseMenuPanel/PauseMenuGraphics/PauseMenuGraphicsOptions/GraphicsOptions" unique_id=861400103]
+layout_mode = 2
+split_offsets = PackedInt32Array(500)
+split_offset = 500
+
+[node name="VSyncLabel" type="Label" parent="PauseMenuColumns/PauseMenuPanel/PauseMenuGraphics/PauseMenuGraphicsOptions/GraphicsOptions/VSync" unique_id=870047588]
+layout_mode = 2
+theme = ExtResource("1_yasr7")
+text = "VSync"
+
+[node name="VSyncButton" type="OptionButton" parent="PauseMenuColumns/PauseMenuPanel/PauseMenuGraphics/PauseMenuGraphicsOptions/GraphicsOptions/VSync" unique_id=905580004]
+layout_mode = 2
+theme = ExtResource("1_yasr7")
+selected = 0
+item_count = 5
+popup/item_0/text = "Off"
+popup/item_0/id = 0
+popup/item_1/text = "30"
+popup/item_1/id = 1
+popup/item_2/text = "60"
+popup/item_2/id = 2
+popup/item_3/text = "120"
+popup/item_3/id = 3
+popup/item_4/text = "240"
+popup/item_4/id = 4
