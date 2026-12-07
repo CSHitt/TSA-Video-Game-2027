@@ -3,16 +3,21 @@
 class_name Global
 extends Node
 
-@onready var UserInterface: UserInterface = (
-	get_tree().root.find_child(
-		"UserInterface",
-		true,
-		false
-	))
+@onready var UserInterface := $"/root/Game/UserInterface"
 
-@onready var Game: GameClass = (
-	get_tree().root.find_child(
-		"Game",
-		true,
-		false
-	))
+# Settings
+
+enum WindowModeValue {
+	WINDOWED = DisplayServer.WINDOW_MODE_WINDOWED,
+	FULLSCREEN = DisplayServer.WINDOW_MODE_FULLSCREEN
+}
+
+signal settings_updated
+
+var Settings: Dictionary = {
+	"WindowMode": WindowModeValue.WINDOWED,
+	"FrameLimit": 0
+}:
+	set(value):
+		Settings = value
+		settings_updated.emit()

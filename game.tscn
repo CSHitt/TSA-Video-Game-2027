@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://ctj7ieyl2y0bm" path="res://scripts/game/game.gd" id="1_7jktm"]
 [ext_resource type="PackedScene" uid="uid://cx4snc03w3vwe" path="res://scenes/planet_demo.tscn" id="1_e2o6t"]
-[ext_resource type="Script" uid="uid://dndvoo2a7o035" path="res://scripts/game/user_interface.gd" id="2_feb5d"]
+[ext_resource type="Script" uid="uid://ctr0gajej1dkl" path="res://scripts/game/user_interface.gd" id="2_feb5d"]
+[ext_resource type="Script" uid="uid://b5yj5nos4uwhm" path="res://scripts/game/menu_item.gd" id="3_fc0e3"]
 [ext_resource type="Theme" uid="uid://bxxek453p3jht" path="res://assets/game_theme.tres" id="3_feb5d"]
-[ext_resource type="PackedScene" uid="uid://vhpd6rgnxl8u" path="res://scenes/user_interface/pause_menu.tscn" id="4_fc0e3"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_yf5fn"]
+size = Vector2(100, 100)
 
 [node name="Game" type="Node" unique_id=986283192]
 script = ExtResource("1_7jktm")
@@ -23,7 +26,6 @@ stretch_shrink = 2
 [node name="GameView" type="SubViewport" parent="GameContainer" unique_id=132949001]
 handle_input_locally = false
 size = Vector2i(640, 360)
-size_2d_override = Vector2i(640, 360)
 render_target_update_mode = 4
 
 [node name="PlanetDemo" parent="GameContainer/GameView" unique_id=1984937199 instance=ExtResource("1_e2o6t")]
@@ -37,7 +39,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_feb5d")
-debug_info_enabled = true
 
 [node name="Debug" type="Control" parent="UserInterface" unique_id=1953523741]
 anchors_preset = 0
@@ -63,5 +64,63 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="PauseMenu" parent="UserInterface/MenuMargin" unique_id=1047636995 instance=ExtResource("4_fc0e3")]
+[node name="BackgroundPanel" type="Panel" parent="UserInterface/MenuMargin" unique_id=1051561123]
+self_modulate = Color(1, 1, 1, 0.50980395)
 layout_mode = 2
+
+[node name="VSplitContainer" type="HSplitContainer" parent="UserInterface/MenuMargin/BackgroundPanel" unique_id=112685803]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+split_offsets = PackedInt32Array(100)
+dragging_enabled = false
+dragger_visibility = 1
+split_offset = 100
+
+[node name="MenuPanel" type="Panel" parent="UserInterface/MenuMargin/BackgroundPanel/VSplitContainer" unique_id=163607077]
+layout_mode = 2
+
+[node name="Options" type="VBoxContainer" parent="UserInterface/MenuMargin/BackgroundPanel/VSplitContainer/MenuPanel" unique_id=1368757369]
+layout_mode = 1
+offset_right = 100.0
+offset_bottom = 340.0
+
+[node name="Logo" type="TextureRect" parent="UserInterface/MenuMargin/BackgroundPanel/VSplitContainer/MenuPanel/Options" unique_id=1163363658]
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_yf5fn")
+stretch_mode = 3
+
+[node name="PlayButton" type="Button" parent="UserInterface/MenuMargin/BackgroundPanel/VSplitContainer/MenuPanel/Options" unique_id=1797686162]
+layout_mode = 2
+text = "Play"
+
+[node name="WindowButton" type="Button" parent="UserInterface/MenuMargin/BackgroundPanel/VSplitContainer/MenuPanel/Options" unique_id=1351638504]
+layout_mode = 2
+text = "Windowed"
+script = ExtResource("3_fc0e3")
+options = Array[String](["Windowed", "Fullscreen"])
+metadata/_custom_type_script = "uid://b5yj5nos4uwhm"
+
+[node name="FramerateButton" type="Button" parent="UserInterface/MenuMargin/BackgroundPanel/VSplitContainer/MenuPanel/Options" unique_id=2025308397]
+layout_mode = 2
+text = "Unlimited"
+script = ExtResource("3_fc0e3")
+options = ["Unlimited", 30, 60, 120, 240]
+prefix = "fps"
+metadata/_custom_type_script = "uid://b5yj5nos4uwhm"
+
+[node name="QuitButton" type="Button" parent="UserInterface/MenuMargin/BackgroundPanel/VSplitContainer/MenuPanel/Options" unique_id=733074565]
+layout_mode = 2
+text = "Quit"
+
+[node name="OffsetPanel" type="Panel" parent="UserInterface/MenuMargin/BackgroundPanel/VSplitContainer" unique_id=8526865]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[connection signal="pressed" from="UserInterface/MenuMargin/BackgroundPanel/VSplitContainer/MenuPanel/Options/PlayButton" to="UserInterface" method="_on_play_button_pressed"]
+[connection signal="item_updated" from="UserInterface/MenuMargin/BackgroundPanel/VSplitContainer/MenuPanel/Options/WindowButton" to="UserInterface" method="_on_window_button_item_updated"]
+[connection signal="item_updated" from="UserInterface/MenuMargin/BackgroundPanel/VSplitContainer/MenuPanel/Options/FramerateButton" to="UserInterface" method="_on_framerate_button_item_updated"]
+[connection signal="pressed" from="UserInterface/MenuMargin/BackgroundPanel/VSplitContainer/MenuPanel/Options/QuitButton" to="UserInterface" method="_on_quit_button_pressed"]

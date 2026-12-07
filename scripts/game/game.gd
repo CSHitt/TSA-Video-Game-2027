@@ -1,10 +1,16 @@
-class_name GameClass
 extends Node
 
-@onready var World: SubViewportContainer = $"/root/Game/GameContainer"
+func update_settings():
+	# Set frame limit
+	Engine.max_fps = GlobalData.Settings.FrameLimit
+	# Set window mode
+	DisplayServer.window_set_mode(GlobalData.Settings.WindowMode)
 
-func _init() -> void:
-	pass
+func _on_settings_updated():
+	update_settings()
 
-func _process(delta: float) -> void:
-	pass
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	GlobalData.settings_updated.connect(_on_settings_updated)
+	update_settings()
+	pass # Replace with function body.
